@@ -179,6 +179,12 @@ CGO_ENABLED=0 GOOS=darwin GOARCH=arm64 go build -o bin/gosentinel-darwin-arm64 .
 ## Usage Examples
 
 ```bash
+# Start the interactive local web dashboard (http://127.0.0.1:8080)
+gosentinel serve --port 8080
+
+# Allow authorized local/lab targets inside the web UI
+gosentinel serve --port 8080 --allow-private
+
 # Terminal report (default)
 gosentinel scan --url https://example.com
 

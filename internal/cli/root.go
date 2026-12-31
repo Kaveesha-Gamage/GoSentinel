@@ -28,6 +28,8 @@ func Run(args []string, stdout, stderr io.Writer) int {
 	switch cmd {
 	case "scan":
 		return runScan(args[1:], stdout, stderr)
+	case "serve":
+		return runServe(args[1:], stdout, stderr)
 	case "version", "-v", "--version":
 		printVersion(stdout)
 		return config.ExitOK
@@ -49,6 +51,7 @@ Usage:
 
 Commands:
   scan      Audit an authorized HTTP/HTTPS target URL
+  serve     Start the local GoSentinel web dashboard and JSON API
   version   Display GoSentinel version information
   help      Show this help message
 
@@ -57,8 +60,9 @@ Examples:
   gosentinel scan --url https://example.com --format json
   gosentinel scan --url https://example.com --format json --output report.json
   gosentinel scan --url https://example.com --timeout 15s
+  gosentinel serve --port 8080
 
-Run "gosentinel scan --help" for all scan flags.
+Run "gosentinel scan --help" or "gosentinel serve --help" for flags.
 
 Notice:
   Only scan systems you own or have explicit written authorization to assess.
