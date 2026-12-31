@@ -1,0 +1,14 @@
+.git
+.github
+bin/
+dist/
+*.exe
+*.out
+*.test
+coverage.txt
+report.json
+docs/
+examples/
+README.md
+Makefile
+LICENSE

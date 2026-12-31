@@ -1,0 +1,356 @@
+{
+  "schema_version": "1.0",
+  "metadata": {
+    "tool_name": "GoSentinel",
+    "tool_version": "1.0.0",
+    "started_at": "2026-12-29T06:13:36.8540081Z",
+    "completed_at": "2026-12-29T06:13:36.8658432Z",
+    "duration_ms": 11
+  },
+  "target": {
+    "input_url": "http://127.0.0.1:18022/",
+    "scheme": "http",
+    "host": "127.0.0.1",
+    "port": "18022",
+    "final_url": "https://127.0.0.1:18021/",
+    "https_available": true,
+    "http_available": true
+  },
+  "http": {
+    "inspected_url": "https://127.0.0.1:18021/",
+    "status_code": 200,
+    "status_text": "200 OK",
+    "protocol": "HTTP/1.1",
+    "response_headers": {
+      "content-length": "2",
+      "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-inline'",
+      "content-type": "text/plain; charset=utf-8",
+      "date": "Tue, 29 Dec 2026 06:13:36 GMT",
+      "referrer-policy": "unsafe-url",
+      "x-content-type-options": "nosniff"
+    },
+    "security_headers": {
+      "strict_transport_security": {
+        "name": "Strict-Transport-Security",
+        "present": false
+      },
+      "content_security_policy": {
+        "name": "Content-Security-Policy",
+        "present": true,
+        "value": "default-src 'self'; script-src 'self' 'unsafe-inline'",
+        "values": [
+          "default-src 'self'; script-src 'self' 'unsafe-inline'"
+        ]
+      },
+      "x_content_type_options": {
+        "name": "X-Content-Type-Options",
+        "present": true,
+        "value": "nosniff",
+        "values": [
+          "nosniff"
+        ]
+      },
+      "x_frame_options": {
+        "name": "X-Frame-Options",
+        "present": false
+      },
+      "referrer_policy": {
+        "name": "Referrer-Policy",
+        "present": true,
+        "value": "unsafe-url",
+        "values": [
+          "unsafe-url"
+        ]
+      },
+      "permissions_policy": {
+        "name": "Permissions-Policy",
+        "present": false
+      },
+      "cross_origin_opener_policy": {
+        "name": "Cross-Origin-Opener-Policy",
+        "present": false
+      },
+      "cross_origin_resource_policy": {
+        "name": "Cross-Origin-Resource-Policy",
+        "present": false
+      },
+      "cross_origin_embedder_policy": {
+        "name": "Cross-Origin-Embedder-Policy",
+        "present": false
+      }
+    }
+  },
+  "redirects": {
+    "http_redirects_to_https": true,
+    "http_checked_url": "http://127.0.0.1:18022/",
+    "http_status_code": 301,
+    "http_final_url": "https://127.0.0.1:18021/",
+    "http_chain": [
+      {
+        "url": "http://127.0.0.1:18022/",
+        "status_code": 301,
+        "location": "https://127.0.0.1:18021/"
+      },
+      {
+        "url": "https://127.0.0.1:18021/",
+        "status_code": 200
+      }
+    ],
+    "target_chain": [
+      {
+        "url": "http://127.0.0.1:18022/",
+        "status_code": 301,
+        "location": "https://127.0.0.1:18021/"
+      },
+      {
+        "url": "https://127.0.0.1:18021/",
+        "status_code": 200
+      }
+    ],
+    "final_url": "https://127.0.0.1:18021/",
+    "redirect_loop": false,
+    "limit_exceeded": false,
+    "scheme_downgrade": false
+  },
+  "tls": {
+    "checked": true,
+    "checked_url": "https://127.0.0.1:18021/",
+    "available": true,
+    "observed_protocol": "TLS 1.3",
+    "observed_cipher_suite": "TLS_AES_128_GCM_SHA256",
+    "cipher_insecure": false,
+    "chain_verified": true,
+    "hostname_valid": true,
+    "self_signed": false,
+    "inspection_mode": "verified",
+    "certificate": {
+      "subject": "CN=demo.local",
+      "issuer": "CN=GoSentinel Demo Root CA",
+      "dns_names": [
+        "localhost"
+      ],
+      "ip_addresses": [
+        "127.0.0.1"
+      ],
+      "serial_number": "2a",
+      "not_before": "2026-12-28T06:13:36Z",
+      "not_after": "2027-01-18T06:13:36Z",
+      "days_remaining": 19,
+      "expired": false,
+      "not_yet_valid": false,
+      "expiring_soon": true,
+      "signature_algorithm": "ECDSA-SHA256",
+      "public_key_algorithm": "ECDSA",
+      "public_key_bits": 256,
+      "chain_length": 2
+    },
+    "not_tested": [
+      "Full enumeration of all supported TLS protocol versions (only negotiated version observed)",
+      "Full enumeration of all supported cipher suites (only negotiated cipher observed)",
+      "Certificate revocation status (OCSP / CRL / OCSP Stapling)",
+      "Active protocol vulnerability probing (e.g., Heartbleed, POODLE, BEAST, ROBOT)",
+      "Certificate Transparency (CT) log verification"
+    ]
+  },
+  "cookies": [
+    {
+      "name": "session_id",
+      "path": "/",
+      "secure": false,
+      "http_only": true,
+      "same_site_explicit": false,
+      "has_expires": false,
+      "has_max_age": false,
+      "session_cookie": true,
+      "likely_sensitive": true,
+      "returned_over_https": true,
+      "affected_url": "https://127.0.0.1:18021/"
+    }
+  ],
+  "findings": [
+    {
+      "id": "GS-001",
+      "rule_id": "GS-CKI-001",
+      "title": "Cookie \"session_id\" Missing Secure Attribute",
+      "category": "Cookies",
+      "severity": "Medium",
+      "description": "The likely sensitive/session cookie \"session_id\" does not set the Secure attribute. Actual risk depends on what the cookie stores.",
+      "evidence": "Set-Cookie \"session_id\": Secure=false (value redacted; returned over HTTPS: true)",
+      "impact": "Without Secure, browsers may transmit the cookie over unencrypted HTTP requests, risking interception on hostile networks.",
+      "remediation": "Set the 'Secure' attribute on all cookies carrying session or sensitive state, and serve them exclusively over HTTPS.",
+      "affected_url": "https://127.0.0.1:18021/",
+      "confidence": "High",
+      "references": [
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Cookies",
+        "https://owasp.org/www-community/controls/SecureCookieAttribute"
+      ]
+    },
+    {
+      "id": "GS-002",
+      "rule_id": "GS-HDR-001",
+      "title": "Missing Strict-Transport-Security (HSTS) Header",
+      "category": "HTTP Security Headers",
+      "severity": "Medium",
+      "description": "The HTTPS response does not include a Strict-Transport-Security header.",
+      "evidence": "Header 'Strict-Transport-Security' was absent from the HTTPS response.",
+      "impact": "Returning visitors could be exposed to SSL-stripping or accidental plaintext HTTP requests on untrusted networks.",
+      "remediation": "Add 'Strict-Transport-Security: max-age=31536000; includeSubDomains' on HTTPS responses after confirming all subdomains support HTTPS.",
+      "affected_url": "https://127.0.0.1:18021/",
+      "confidence": "High",
+      "references": [
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Strict-Transport-Security",
+        "https://owasp.org/www-project-secure-headers/"
+      ]
+    },
+    {
+      "id": "GS-003",
+      "rule_id": "GS-HDR-004",
+      "title": "CSP Allows 'unsafe-inline' Scripts",
+      "category": "HTTP Security Headers",
+      "severity": "Medium",
+      "description": "The CSP script-src directive permits 'unsafe-inline' execution.",
+      "evidence": "Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'",
+      "impact": "Allowing inline scripts significantly weakens CSP's ability to mitigate cross-site scripting (XSS).",
+      "remediation": "Remove 'unsafe-inline' from script directives and migrate to cryptographic nonces or hashes.",
+      "affected_url": "https://127.0.0.1:18021/",
+      "confidence": "High",
+      "references": [
+        "https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html"
+      ]
+    },
+    {
+      "id": "GS-004",
+      "rule_id": "GS-TLS-004",
+      "title": "TLS Certificate Expiring Soon",
+      "category": "TLS & Certificate",
+      "severity": "Medium",
+      "description": "The server's TLS certificate will expire within 30 days.",
+      "evidence": "NotAfter: 2027-01-18 (19 days remaining)",
+      "impact": "If not renewed in time, the site will experience outages and browser trust warnings.",
+      "remediation": "Renew the certificate and monitor expiration dates automatically.",
+      "affected_url": "https://127.0.0.1:18021/",
+      "confidence": "High"
+    },
+    {
+      "id": "GS-005",
+      "rule_id": "GS-CKI-003",
+      "title": "Cookie \"session_id\" Missing Explicit SameSite Attribute",
+      "category": "Cookies",
+      "severity": "Low",
+      "description": "The likely sensitive/session cookie \"session_id\" omits the SameSite attribute. Modern browsers default to Lax, but explicit declaration prevents ambiguity.",
+      "evidence": "Set-Cookie \"session_id\": SameSite not set (value redacted)",
+      "impact": "Reliance on browser defaults can cause inconsistent cross-site cookie behavior and CSRF defense across older clients.",
+      "remediation": "Explicitly set 'SameSite=Lax' or 'SameSite=Strict' (use 'SameSite=None; Secure' only when cross-site requests are intentionally required).",
+      "affected_url": "https://127.0.0.1:18021/",
+      "confidence": "High",
+      "references": [
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie#samesitesamesite-value"
+      ]
+    },
+    {
+      "id": "GS-006",
+      "rule_id": "GS-HDR-006",
+      "title": "Missing Clickjacking Protection (X-Frame-Options / frame-ancestors)",
+      "category": "HTTP Security Headers",
+      "severity": "Low",
+      "description": "Neither X-Frame-Options nor a CSP frame-ancestors directive was observed.",
+      "evidence": "Headers 'X-Frame-Options' and CSP 'frame-ancestors' were both absent.",
+      "impact": "If the page hosts interactive authenticated actions, an attacker could attempt to embed it in an invisible iframe (clickjacking).",
+      "remediation": "Set 'X-Frame-Options: DENY' (or 'SAMEORIGIN') and/or define CSP \"frame-ancestors 'none'\" (or \"'self'\").",
+      "affected_url": "https://127.0.0.1:18021/",
+      "confidence": "High",
+      "references": [
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Frame-Options",
+        "https://owasp.org/www-community/attacks/Clickjacking"
+      ]
+    },
+    {
+      "id": "GS-007",
+      "rule_id": "GS-HDR-007",
+      "title": "Permissive Referrer-Policy (unsafe-url)",
+      "category": "HTTP Security Headers",
+      "severity": "Low",
+      "description": "The Referrer-Policy allows sending full URLs (including paths and query strings) on cross-origin requests.",
+      "evidence": "Referrer-Policy: unsafe-url",
+      "impact": "Sensitive identifiers in URL paths or query parameters may leak to third-party origins.",
+      "remediation": "Replace 'unsafe-url' with 'strict-origin-when-cross-origin' or 'no-referrer'.",
+      "affected_url": "https://127.0.0.1:18021/",
+      "confidence": "High",
+      "references": [
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Referrer-Policy"
+      ]
+    },
+    {
+      "id": "GS-008",
+      "rule_id": "GS-HDR-008",
+      "title": "Missing Permissions-Policy Header",
+      "category": "HTTP Security Headers",
+      "severity": "Informational",
+      "description": "The response does not include a Permissions-Policy header to restrict browser features.",
+      "evidence": "Header 'Permissions-Policy' was absent from the response.",
+      "impact": "Browser APIs such as camera, microphone, and geolocation remain governed solely by browser defaults.",
+      "remediation": "Add a Permissions-Policy disabling unused browser features, e.g. 'Permissions-Policy: camera=(), microphone=(), geolocation=()'.",
+      "affected_url": "https://127.0.0.1:18021/",
+      "confidence": "High",
+      "references": [
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Permissions-Policy"
+      ]
+    },
+    {
+      "id": "GS-009",
+      "rule_id": "GS-HDR-009",
+      "title": "Missing Cross-Origin-Opener-Policy (COOP) Header",
+      "category": "HTTP Security Headers",
+      "severity": "Informational",
+      "description": "The response does not set Cross-Origin-Opener-Policy.",
+      "evidence": "Header 'Cross-Origin-Opener-Policy' was absent from the response.",
+      "impact": "Without COOP, cross-origin windows may share a browsing context group unless isolated by the browser.",
+      "remediation": "Consider 'Cross-Origin-Opener-Policy: same-origin' (or 'same-origin-allow-popups' if OAuth popups are used).",
+      "affected_url": "https://127.0.0.1:18021/",
+      "confidence": "High",
+      "references": [
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cross-Origin-Opener-Policy"
+      ]
+    },
+    {
+      "id": "GS-010",
+      "rule_id": "GS-HDR-010",
+      "title": "Missing Cross-Origin-Resource-Policy (CORP) Header",
+      "category": "HTTP Security Headers",
+      "severity": "Informational",
+      "description": "The response does not set Cross-Origin-Resource-Policy.",
+      "evidence": "Header 'Cross-Origin-Resource-Policy' was absent from the response.",
+      "impact": "Resources may be embedded or read across origins in ways not strictly needed by the site.",
+      "remediation": "Consider setting 'Cross-Origin-Resource-Policy: same-origin' or 'same-site' for resources not intended for cross-origin embedding.",
+      "affected_url": "https://127.0.0.1:18021/",
+      "confidence": "High",
+      "references": [
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cross-Origin-Resource-Policy"
+      ]
+    },
+    {
+      "id": "GS-011",
+      "rule_id": "GS-HDR-011",
+      "title": "Missing Cross-Origin-Embedder-Policy (COEP) Header",
+      "category": "HTTP Security Headers",
+      "severity": "Informational",
+      "description": "The response does not set Cross-Origin-Embedder-Policy.",
+      "evidence": "Header 'Cross-Origin-Embedder-Policy' was absent from the response.",
+      "impact": "Cross-origin isolation (required for APIs like SharedArrayBuffer and extra Spectre mitigation) is not enabled.",
+      "remediation": "If cross-origin isolation is desired and third-party assets send CORS/CORP headers, consider 'Cross-Origin-Embedder-Policy: require-corp'. Test carefully before enabling.",
+      "affected_url": "https://127.0.0.1:18021/",
+      "confidence": "Medium",
+      "references": [
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cross-Origin-Embedder-Policy"
+      ]
+    }
+  ],
+  "summary": {
+    "total": 11,
+    "critical": 0,
+    "high": 0,
+    "medium": 4,
+    "low": 3,
+    "informational": 4
+  }
+}
